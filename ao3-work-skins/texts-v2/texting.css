@@ -33,7 +33,10 @@
 /* Visually hides text when style is *on*. Copied from: https://github.com/angular/components/blob/main/src/cdk/a11y/_index.scss#L4C3-L35C4 */
 #workskin .phone.hide-pov .pov > .who,
 #workskin .phone.hide-non-pov .non-pov > .who,
+/* Text which is hidden when workskin is off, but screen-reader-only otherwise. */
+#workskin .hiddeninfo.hidden,
 #workskin .hiddeninfo:not(#bogus) {
+  display: block;
   border: 0;
   clip: rect(0 0 0 0);
   height: 1px;
@@ -47,6 +50,12 @@
   -webkit-appearance: none;
   -moz-appearance: none;
   left: 0;
+}
+
+/* Totally hides text when workskin is on (use only for decorative text
+ * not for screen-readers! */
+.decorative {
+  display: none;
 }
 
 /* Respecify font family for phoneheader since h3/h4 normally has its own special rules */
@@ -66,20 +75,40 @@
 
 /* Chat bubbles -- non-pov on left, pov on right */
 #workskin .pov,
-#workskin .non-pov {
+#workskin .non-pov,
+#workskin .pov-reply,
+#workskin .non-pov-reply {
   display: flex;
   flex-direction: column;
   margin-inline: 0.5rem;
   margin-block: 2px;
   box-sizing: border-box;
-  border-radius: 1rem;
   padding: 0;
-  border: 2px ridge;
   /* .pov.text / .non-pov.text */
   width: max-content;
   max-width: 75%;
   /* force all children (in particular images) to be clipped by border-radius */
   overflow: hidden;
+  border-radius: 1rem;
+}
+
+#workskin .pov,
+#workskin .non-pov {
+  border: 2px ridge;
+}
+
+#workskin .pov-reply {
+  border-inline-end: 2px ridge #c5c5ca;
+  padding: 0.4rem;
+  padding-inline-start: 0;
+  padding-block: 0;
+}
+
+#workskin .non-pov-reply {
+  border-inline-start: 2px ridge #c5c5ca;
+  padding: 0.4rem;
+  padding-inline-end: 0;
+  padding-block: 0;
 }
 
 #workskin :is(.pov, .non-pov) img {
@@ -98,7 +127,7 @@
 }
 
 /* .text when it's inside a .pov or .non-pov */
-#workskin :is(.pov, .non-pov) .text {
+#workskin :is(.pov, .non-pov, .pov-reply, .non-pov-reply) .text {
   width: max-content;
   max-width: 100%;
   margin: 0;
@@ -117,23 +146,32 @@
 }
 
 /* Adjust rounded corners for follow-on texts */
-#workskin .pov {
+#workskin .pov,
+#workskin .pov-reply {
   align-self: end;
   border-end-end-radius: 0.2rem;
   border-start-end-radius: 0.2rem;
 }
-#workskin .non-pov {
+#workskin .non-pov,
+#workskin .non-pov-reply {
   align-self: start;
   border-end-start-radius: 0.2rem;
   border-start-start-radius: 0.2rem;
+}
+
+#workskin :is(.pov-reply, .non-pov-reply) :is(.pov, .non-pov) {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-inline: 0;
 }
 
 /* inherit border when there's text below the image */
 #workskin .pov:has(.text) img,
 #workskin .non-pov:has(.text) img {
   border: inherit;
-  border-width: 0;
-  border-block-end-width: 2px;
+  border-inline-start: none;
+  border-inline-end: none;
+  border-block-start: none;
 }
 
 /* Quote-reply to messages */
@@ -148,14 +186,16 @@
   padding-block-end: 0.3rem;
   padding-inline: 0.4rem;
   margin-inline: 0.4rem;
+  /* margin-inline: 0; */
   margin-block-start: 0.5rem;
   margin-block-end: 0;
+  border-radius: 0.2rem;
   border-start-start-radius: 0.6rem;
   border-end-start-radius: 0.6rem;
   display: flex;
   flex-direction: column;
   /* Very transparent mid-gray background */
-  background-color: #a0a0a020;
+  background-color: #a0a0a040;
 }
 
 /* Hide overflowing quoted texts with '...' */
@@ -189,7 +229,7 @@
 }
 
 /* spacing above each text or info (as long as it's not a double-text) */
-#workskin :is(.pov, .non-pov):has(.who:not(.inner)),
+#workskin :is(.pov, .non-pov, .pov-reply, .non-pov-reply):has(.who:not(.inner)),
 #workskin .info {
   border-start-start-radius: 1rem;
   border-start-end-radius: 1rem;

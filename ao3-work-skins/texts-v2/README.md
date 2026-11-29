@@ -32,11 +32,10 @@ char2: Other Display Name
 
 POV: POV defaults to none (as if the point-of-view character is lurking in the chat). The value of pov can be either a characters' display name, or an alias ("pov: Character Display Name" or "pov: char1")
 
-Type: Type defaults to group-all if there are more than two characters or aliases in the conversation, private-all otherwise.
+Type: Type defaults to 'all'.
 
-- group-all (show all character names)
+- all (show all character names)
 - group (hides pov name visually)
-- private-all (shows all character names)
 - private (hides pov and non-pov name(s) visually)
 
 Aliases: Lines other than "`type`" and "`pov`" are aliases, so that you can write "char1: Message" instead of having to type out "Character Display Name: Message" every time. This is also how you can override character color -- "char1: pink: Character Display Name". The word "`info`" is reserved and can't be used as an alias.
@@ -45,7 +44,7 @@ Colors: The built-in options are red, orange, yellow, green, blue, lightblue, pu
 
 ### Texts
 
-Some example texts. New-lines are mostly ignored, but a blank line is required between separate messages. If the next line after the blank one doesn't have a character name specified, it will be treated as a double-text (same sender as previous message).
+Some example texts. New-lines (<kbd>Enter</kbd>) are mostly ignored, but a blank line is required between separate messages. If the next line after the blank one doesn't have a character name specified, it will be treated as a double-text (same sender as previous message).
 
 ```
 char1: Message 1
@@ -57,7 +56,7 @@ Message from char 2
 
 ```
 
-You can use the character's display name instead of an alias like "char1" if you prefer.
+You can use the character's display name (e.g. "Character 1") instead of an alias like "char1" if you prefer.
 
 Replies: as a shorthand, you can label a message with a label in square brackets (e.g., [my-label]). Then later, if another character wants to quote that message, they can use the label [reply-my-label] for the new message and it will automatically quote the first message. "reply-" is required, but "my-label" can be any set of letters, numbers, or - as long as it's the same for the reply and the message that quotes it.
 
@@ -70,13 +69,13 @@ char2[reply-1]: I'm replying to Message 1
 
 ```
 
-Info: `info` is a special reserved word that can't be used as an alias. Use "info: **Today** 6:15 AM" or "**Character 2** changed the chat name to **Stop arguing, nimwits**" to have a centered info line in the chat
+Info: `info` is a special reserved word that can't be used as an alias. Use "`info: **Today** 6:15 AM`" or "`**Character 2** changed the chat name to **Stop arguing, nimwits**`" to have a centered info line in the chat
 
-Images can be represented as `![a 1-2 sentence description of what the image represents](https://example.com/image-link)`. Please please include a description! See this [resource on writing helpful alt text](https://accessibility.huit.harvard.edu/describe-content-images). If you don't have a working link for the image, the preview can show a placeholder instead.
+Images can be represented as `![a 1-2 sentence description of what the image represents](https://example.com/image-link)`. Please please include an alt-text description! See this [resource on writing helpful alt text](https://accessibility.huit.harvard.edu/describe-content-images). If you don't have a working link for the image, the preview can show a placeholder instead.
 
 ### Odds and ends
 
-Within a text message or info, use $alias or @alias to include the character's display name (@alias will include the @ and bold the name).
+Within a text message or info, use $alias or @alias to include the character's display name (@alias will include the @ and bold the name). So, "$char1" becomes "Character 1" and "@char1" becomes "**@Character 1**".
 
 ### Limitations
 
