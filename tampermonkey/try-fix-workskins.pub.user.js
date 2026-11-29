@@ -3,7 +3,7 @@
 // @namespace    irrationalpie
 // @match        https://archiveofourown.org/*
 // @grant        none
-// @version      2026-10-28
+// @version      2026-11-28
 // @author       irrationalpie
 // @description  Automatically make some changes to workskin css on ao3 to try to make it work with a wider range of devices and site skins
 // @updateURL   https://github.com/irrationalpie7/fandom-scripts/raw/main/tampermonkey/try-fix-workskins.pub.user.js
@@ -41,8 +41,7 @@
     }
     const element = document.querySelector(selector);
     const elementText = element?.textContent?.trim();
-    const match =
-      !!elementText && hasShownText(element, 2, element.textContent.trim());
+    const match = !!elementText && hasShownText(element, 2, elementText);
     containsMap.set(selector, match);
     return match;
   }
@@ -253,7 +252,8 @@
       // If they set a width, and the element can contain text,
       // set a min width to try to avoid the case where e.g. each
       // letter wraps to a new line
-      style.minWidth = containsText && style.width ? "6rem" : "";
+      style.minWidth =
+        containsText && style.width ? "max(min(8rem,max-content),1rem)" : "";
 
       // If there's a width, constrain with a max width
       if (style.width && !style.maxWidth.endsWith("%")) {
@@ -279,6 +279,8 @@
         style.backgroundColor = "";
       }
       if (style.backgroundImage) {
+        // hide background images when there's visible text (on the theory
+        // that this background image must not have semantic meaning)
         if (containsText) {
           const matches = /rgb[^)]*\)/.exec(style.backgroundImage);
           if (matches && matches.length > 0) {
