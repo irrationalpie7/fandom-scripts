@@ -3,7 +3,7 @@
 // @namespace    irrationalpie
 // @match        https://archiveofourown.org/*
 // @grant        none
-// @version      2026-12-04
+// @version      2026-12-05
 // @author       irrationalpie
 // @description  Automatically make some changes to workskin css on ao3 to try to make it work with a wider range of devices and site skins
 // @updateURL   https://github.com/irrationalpie7/fandom-scripts/raw/main/tampermonkey/try-fix-workskins.pub.user.js
@@ -221,7 +221,7 @@
       // If the person set both min and max but not width, use content or minWidth as width
       if (style.minWidth && style.maxWidth && !style.width) {
         //  containsText && style.width ? "max(min(8rem,max-content),1rem)" : "";
-        style.width = `min(max-content,${style.minWidth})`;
+        style.width = style.minWidth;
         style.minWidth = "";
       }
 
@@ -255,7 +255,7 @@
       // set a min width to try to avoid the case where e.g. each
       // letter wraps to a new line
       style.minWidth =
-        containsText && style.width ? "max(min(8rem,max-content),1rem)" : "";
+        containsText && style.width ? "8rem" : "";
 
       // If there's a width, constrain with a max width
       if (style.width && !style.maxWidth.endsWith("%")) {
