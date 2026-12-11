@@ -3,7 +3,7 @@
 // @namespace    irrationalpie
 // @match        https://archiveofourown.org/*
 // @grant        none
-// @version      2026-12-05
+// @version      2026-12-09
 // @author       irrationalpie
 // @description  Automatically make some changes to workskin css on ao3 to try to make it work with a wider range of devices and site skins
 // @updateURL   https://github.com/irrationalpie7/fandom-scripts/raw/main/tampermonkey/try-fix-workskins.pub.user.js
@@ -352,6 +352,16 @@
       // No justify!
       if (style.textAlign === "justify") {
         style.textAlign = "left";
+      }
+
+      // Limit large font differences
+      const fontSize = Number(/[0-9.]+/.exec(style.fontSize)?.[0] ?? 1);
+      const normFontSize = fontSize < 10 ? fontSize * 100 : fontSize;
+      if (normFontSize < 95) {
+        style.fontSize = "0.95em";
+      }
+      if (normFontSize > 105) {
+        style.fontSize = "1.05em";
       }
     }
 
